@@ -12,263 +12,291 @@
     <meta name="robots" content="index, follow" />
 
     <title>Shimbil's Software Projects</title>
-    <link rel="icon" href="https://github.com/shimbil.png" />
+    <link rel="icon" href="assets/images/shimbil.png" />
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <style>
-        :root {
-            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            --glass-bg: rgba(255, 255, 255, 0.8);
-            --card-hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        body {
-            font-family: 'Hind Siliguri', sans-serif;
-            background-color: #f8fafc;
-            background-image:
-                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.12), transparent 25%),
-                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.1) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.1) 0px, transparent 50%),
-                radial-gradient(at 0% 100%, rgba(6, 182, 212, 0.1) 0px, transparent 50%);
-            background-attachment: fixed;
-            min-height: 100vh;
-            color: #1e293b;
-        }
-
-        .header-glass {
-            background: #ffffff !important;
-            border: 1px solid rgba(226, 232, 240, 0.8) !important;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
-
-        .project-card {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid transparent !important;
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--card-hover-shadow) !important;
-            border-color: rgba(79, 70, 229, 0.2) !important;
-        }
-
-        .btn-primary {
-            background: var(--primary-gradient) !important;
-            border: none !important;
-            color: white !important;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
-            filter: brightness(1.1);
-            color: white !important;
-        }
-
-        .btn-outline-primary {
-            border-color: #4f46e5 !important;
-            color: #4f46e5 !important;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline-primary:hover,
-        .btn-outline-primary.active {
-            background: var(--primary-gradient) !important;
-            border-color: transparent !important;
-            color: white !important;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2);
-        }
-
-        .btn-outline-secondary {
-            border: 1px solid #e2e8f0 !important;
-            color: #64748b !important;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline-secondary:hover {
-            background: #64748b !important;
-            color: white !important;
-            border-color: transparent !important;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-
-        .input-group-text {
-            border-radius: 50rem 0 0 50rem !important;
-        }
-
-        .form-control {
-            border-radius: 0 50rem 50rem 0 !important;
-            transition: all 0.3s ease;
-        }
-
-        .form-control:focus {
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
-            border-color: #4f46e5;
-        }
-
-        .badge-soft {
-            background-color: rgba(79, 70, 229, 0.1);
-            color: #4f46e5;
-        }
-
-        .footer-link {
-            transition: color 0.2s ease;
-        }
-
-        .footer-link:hover {
-            color: #4f46e5 !important;
-        }
-
-        #scrollToTop {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        #scrollToTop:hover {
-            transform: scale(1.1);
-        }
-
-        /* Mobile Improvements */
-        @media (max-width: 768px) {
-            .container {
-                padding-top: 2rem !important;
-                padding-bottom: 2rem !important;
-            }
-
-            .header-glass {
-                padding: 1rem !important;
-            }
-
-            .platform-scroll {
-                overflow-x: auto;
-                white-space: nowrap;
-                padding-bottom: 5px;
-                scrollbar-width: none;
-                /* Firefox */
-            }
-
-            .platform-scroll::-webkit-scrollbar {
-                display: none;
-                /* Chrome/Safari */
-            }
-        }
-
-        @media (min-width: 768px) {
-            .w-md-auto {
-                width: auto !important;
-            }
-        }
-    </style>
+    <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <script defer src="assets/vendor/alpinejs/alpine.min.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 
-<body class="bg-light" x-data="app(projectsData)">
-    <div class="container py-5" style="max-width: 1100px;">
-        <header class="card shadow-sm border-0 rounded-4 p-3 mb-4 header-glass">
-            <div class="d-flex flex-wrap flex-md-nowrap align-items-center gap-2 gap-md-3">
-                <div class="d-flex align-items-center gap-2 gap-md-3 flex-grow-1 min-w-0">
-                    <img src="https://github.com/shimbil.png" alt="Shimbil Logo"
-                        class="rounded-circle border border-2 border-white shadow-sm bg-white flex-shrink-0"
-                        style="width: 45px; height: 45px;" />
-                    <div class="min-w-0 ps-2">
-                        <h1 class="h5 fw-bold text-dark mb-0 text-truncate" x-text="t.title"></h1>
-                        <p class="small text-muted mb-0" x-text="t.subtitle"></p>
+<body x-data="app(projectsData)" @keydown.window.prevent.slash="$refs.searchInput.focus()">
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+    <div class="sticky-top header-wrap" :class="isScrolled ? 'is-scrolled' : ''" style="top: 0; z-index: 1020;">
+        <header class="header-glass"
+            :class="isScrolled ? 'rounded-0 border-start-0 border-end-0 border-top-0' : 'rounded-4'">
+            <div class="container py-1 py-md-2 px-3" style="max-width: 1140px;">
+                <div class="d-flex align-items-center justify-content-between gap-2 gap-md-3">
+                    <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0">
+                        <img src="assets/images/shimbil.png" alt="Shimbil Logo"
+                            class="rounded-circle border shadow-sm bg-white flex-shrink-0 header-avatar"
+                            style="width: 38px; height: 38px;" />
+                        <div class="min-w-0">
+                            <div class="fw-bold text-dark mb-0 text-truncate" style="font-size: 0.95rem;"
+                                x-text="t.title">
+                            </div>
+                            <div class="text-muted text-truncate d-none d-sm-block" style="font-size: 0.75rem;"
+                                x-text="t.role"></div>
+                        </div>
                     </div>
-                </div>
-                <div
-                    class="d-flex gap-1 flex-shrink-0 w-100 w-md-auto ms-md-auto justify-content-center justify-content-md-end mt-2 mt-md-0">
-                    <button class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none border"
-                        @click="toggleLang()">
-                        <i class="bi-translate"></i> <span class="d-md-inline ms-1" style="font-size: 0.75rem;"
-                            x-text="currentLang === 'en' ? 'Bangla' : 'English'"></span>
-                    </button>
-                    <a href="https://www.facebook.com/profile.php?id=61566548321322" target="_blank"
-                        class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none border">
-                        <i class="bi-facebook"></i>
-                    </a>
-                    <a href="https://wa.me/8801516711976" target="_blank"
-                        class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none border">
-                        <i class="bi-whatsapp"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@shimbilkhan" target="_blank"
-                        class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none border">
-                        <i class="bi-youtube"></i>
-                    </a>
-                    <a href="https://github.com/shimbil" target="_blank"
-                        class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none border">
-                        <i class="bi-github"></i>
-                    </a>
+                    <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                        <button class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none"
+                            @click="toggleTheme()" :title="isDark ? 'Light mode' : 'Dark mode'"
+                            aria-label="Toggle theme">
+                            <i :class="isDark ? 'bi-sun-fill' : 'bi-moon-stars-fill'"></i>
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none"
+                            @click="toggleLang()">
+                            <i class="bi-translate"></i> <span class="ms-1" style="font-size: 0.75rem;"
+                                x-text="currentLang === 'en' ? 'বাংলা' : 'EN'"></span>
+                        </button>
+                        <a href="https://www.facebook.com/profile.php?id=61566548321322" target="_blank"
+                            class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none d-none d-md-inline-flex"
+                            aria-label="Facebook">
+                            <i class="bi-facebook"></i>
+                        </a>
+                        <a href="https://wa.me/8801516711976" target="_blank"
+                            class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none d-none d-md-inline-flex"
+                            aria-label="WhatsApp">
+                            <i class="bi-whatsapp"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@shimbilkhan" target="_blank"
+                            class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none d-none d-md-inline-flex"
+                            aria-label="YouTube">
+                            <i class="bi-youtube"></i>
+                        </a>
+                        <a href="https://github.com/shimbil" target="_blank"
+                            class="btn btn-outline-primary btn-sm rounded-pill px-2 px-md-3 shadow-none d-none d-md-inline-flex"
+                            aria-label="GitHub">
+                            <i class="bi-github"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </header>
+    </div>
 
-        <div class="d-flex flex-column flex-md-row align-items-md-center mb-4 gap-2 gap-md-3">
+    <div class="container pb-5 page-content" style="max-width: 1140px;">
+
+        <section class="hero-section">
+            <div class="row g-4 g-lg-5 align-items-center">
+                <!-- Left: intro -->
+                <div class="col-lg-6">
+                    <span class="hero-eyebrow mb-3">
+                        <i class="bi-lightning-charge-fill"></i>
+                        <span x-text="t.heroEyebrow"></span>
+                    </span>
+                    <h1 class="hero-title text-dark mb-3">
+                        <span class="d-block" x-text="t.heroLead"></span>
+                        <span class="hero-typed-line">
+                            <span class="hero-accent" x-text="typedText"></span><span class="typing-cursor"
+                                aria-hidden="true"></span>
+                        </span>
+                    </h1>
+                    <p class="hero-lead text-muted mb-4" x-text="t.subtitle"></p>
+
+                    <div class="hero-stats mb-4">
+                        <div class="hero-stat">
+                            <div class="hero-stat-num" x-text="projects.length"></div>
+                            <div class="hero-stat-label" x-text="t.statProducts"></div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">4</div>
+                            <div class="hero-stat-label" x-text="t.statPlatforms"></div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num" x-text="openSourceCount"></div>
+                            <div class="hero-stat-label" x-text="t.statOpenSource"></div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-primary rounded-pill px-4" @click="scrollToProducts()">
+                            <i class="bi-grid-3x3-gap me-1"></i> <span x-text="t.browseProducts"></span>
+                        </button>
+                        <a href="https://github.com/shimbil" target="_blank"
+                            class="btn btn-outline-secondary rounded-pill px-4">
+                            <i class="bi-github me-1"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: SPL ERP showcase -->
+                <div class="col-lg-6" x-show="heroProduct">
+                    <div class="erp-showcase">
+                        <div class="erp-preview" aria-hidden="true">
+                            <span class="erp-ribbon"><i class="bi-star-fill" style="font-size: 0.6rem;"></i>
+                                <span x-text="t.signatureLabel"></span></span>
+                            <div class="mock-window">
+                                <div class="mock-bar">
+                                    <span class="mock-dot" style="background:#f87171;"></span>
+                                    <span class="mock-dot" style="background:#fbbf24;"></span>
+                                    <span class="mock-dot" style="background:#34d399;"></span>
+                                    <span class="mock-url text-truncate"><i
+                                            class="bi-lock-fill me-1"></i>erp.webspl.com</span>
+                                </div>
+                                <div class="mock-body">
+                                    <div class="mock-side">
+                                        <span
+                                            class="is-active"></span><span></span><span></span><span></span><span></span>
+                                    </div>
+                                    <div class="mock-main">
+                                        <div class="mock-kpis">
+                                            <div class="mock-kpi">
+                                                <div class="mock-kpi-label" x-text="t.kpiSales"></div>
+                                                <div class="mock-kpi-value">2.4M</div>
+                                                <div class="mock-kpi-trend"><i class="bi-arrow-up-short"></i>12%</div>
+                                            </div>
+                                            <div class="mock-kpi">
+                                                <div class="mock-kpi-label" x-text="t.kpiOrders"></div>
+                                                <div class="mock-kpi-value">1,284</div>
+                                                <div class="mock-kpi-trend"><i class="bi-arrow-up-short"></i>8%</div>
+                                            </div>
+                                            <div class="mock-kpi">
+                                                <div class="mock-kpi-label" x-text="t.kpiStock"></div>
+                                                <div class="mock-kpi-value">98%</div>
+                                                <div class="mock-kpi-trend"><i class="bi-arrow-up-short"></i>3%</div>
+                                            </div>
+                                        </div>
+                                        <div class="mock-chart">
+                                            <template x-for="(h, i) in [38, 55, 46, 68, 58, 82, 100, 74, 88]" :key="i">
+                                                <span :class="{ 'is-peak': h === 100 }"
+                                                    :style="`height: ${h}%; animation-delay: ${i * 70}ms, ${1200 + i * 140}ms;`"></span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="erp-body">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <div class="app-icon-badge"
+                                        :style="`width: 38px; height: 38px; border-radius: 10px; background: ${getAppIcon(heroProduct.id).bg}; color: ${getAppIcon(heroProduct.id).color};`"
+                                        x-html="getAppIcon(heroProduct.id).svg"></div>
+                                    <div class="min-w-0">
+                                        <h2 class="h6 fw-bold text-dark mb-0"
+                                            x-text="currentLang === 'bn' ? heroProduct.title_bn : heroProduct.title">
+                                        </h2>
+                                        <div class="text-muted" style="font-size: 0.72rem;" x-text="t.erpSubline"></div>
+                                    </div>
+                                </div>
+                                <span class="badge rounded-pill badge-soft fw-semibold" style="font-size: 0.7rem;"
+                                    x-text="heroProduct.version"></span>
+                            </div>
+                            <p class="text-muted mb-3" style="font-size: 0.85rem; line-height: 1.55;"
+                                x-text="t.erpTagline"></p>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <template x-for="m in t.erpModules" :key="m.label">
+                                    <span class="module-chip"><i :class="m.icon"></i><span
+                                            x-text="m.label"></span></span>
+                                </template>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a :href="heroProduct.demo" target="_blank"
+                                    class="btn btn-primary btn-sm rounded-pill px-3">
+                                    <i class="bi-box-arrow-up-right me-1"></i> <span x-text="t.demo"></span>
+                                </a>
+                                <a href="https://webspl.com/en/special-products/spl-erp" target="_blank"
+                                    class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                    <i class="bi-info-circle me-1"></i> <span x-text="t.exploreDetails"></span>
+                                </a>
+                                <a href="https://wa.me/8801516711976" target="_blank"
+                                    class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                                    <i class="bi-whatsapp me-1"></i> <span x-text="t.contactSales"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="button"
+                class="hero-scroll-cue btn btn-link text-decoration-none d-inline-flex flex-column align-items-center gap-0"
+                @click="scrollToProducts()" :style="isScrolled ? 'opacity: 0; pointer-events: none;' : ''"
+                aria-label="Scroll to products">
+                <span class="fw-medium" x-text="t.scrollExplore"></span>
+                <i class="bi-chevron-down hero-scroll-arrow"></i>
+            </button>
+        </section>
+
+        <div class="d-flex flex-column flex-md-row align-items-md-center pt-4 mb-4 gap-2 gap-md-3">
             <div id="platformFilters"
                 class="d-flex gap-2 flex-nowrap flex-md-wrap overflow-auto platform-scroll flex-shrink-0 pe-2">
-                <template x-for="p in ['All', 'Windows', 'Android', 'Web', 'Addon']">
-                    <button class="btn rounded-pill px-3 py-1 btn-sm"
+                <template x-for="p in ['All', 'Windows', 'Android', 'Web', 'Addon']" :key="p">
+                    <button class="btn rounded-pill px-3 py-1 btn-sm fw-medium d-inline-flex align-items-center gap-1"
                         :class="activeFilter === p ? 'btn-primary active' : 'btn-outline-primary'"
-                        @click="activeFilter = p" x-text="p === 'All' ? t.filterAll : p"></button>
+                        @click="setFilter(p)">
+                        <span x-text="p === 'All' ? t.filterAll : p"></span>
+                        <span class="opacity-75" style="font-size: 0.72rem;" x-text="`(${getPlatformCount(p)})`"></span>
+                    </button>
                 </template>
             </div>
             <div class="flex-grow-1">
-                <div class="input-group shadow-sm rounded-pill overflow-hidden border bg-white">
-                    <span class="input-group-text bg-white border-0 ps-3">
+                <div class="input-group shadow-sm rounded-pill overflow-hidden search-shell px-2">
+                    <span class="input-group-text bg-transparent border-0 ps-2 pe-1">
                         <i class="bi-search text-muted small"></i>
                     </span>
-                    <input type="text" x-model="search" class="form-control border-0 ps-1 py-1"
+                    <input type="text" x-ref="searchInput" x-model="search" class="form-control border-0 ps-2 py-2"
                         :placeholder="t.searchPlaceholder" style="font-size: 0.9rem;">
+                    <span
+                        class="input-group-text bg-transparent border-0 pe-2 d-none d-sm-flex align-items-center gap-1">
+                        <template x-if="search">
+                            <button type="button" class="btn btn-sm p-0 text-muted border-0" @click="search = ''"
+                                aria-label="Clear search">
+                                <i class="bi-x-circle-fill"></i>
+                            </button>
+                        </template>
+                        <template x-if="!search">
+                            <kbd class="kbd-hint">/</kbd>
+                        </template>
+                    </span>
                 </div>
             </div>
         </div>
 
-        <div id="projectList" class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
-            <template x-for="p in filteredProjects" :key="p.id">
-                <div class="col">
-                    <div class="card h-100 shadow-sm border-0 rounded-4 p-4 project-card bg-white">
-                        <div class="mb-3">
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge rounded-pill badge-soft small fw-semibold" x-text="p.version"></span>
-                                <template x-for="tag in p.tags">
-                                    <span
-                                        class="badge rounded-pill bg-primary bg-opacity-10 text-primary small fw-semibold me-1"
-                                        x-text="tag"></span>
-                                </template>
+        <div id="projectList" class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3"
+            :class="{ 'is-updating': isUpdating }">
+            <template x-for="(p, idx) in filteredProjects" :key="`${animKey}-${p.id}`">
+                <div class="col project-col" :style="`animation-delay: ${Math.min(idx * 35, 210)}ms`">
+                    <div class="card h-100 shadow-sm rounded-4 p-4 project-card">
+                        <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+                            <div class="d-flex align-items-center gap-3 min-w-0">
+                                <div class="app-icon-badge"
+                                    :style="`background: ${getAppIcon(p.id).bg}; color: ${getAppIcon(p.id).color};`"
+                                    x-html="getAppIcon(p.id).svg"></div>
+                                <div class="min-w-0">
+                                    <h4 class="fw-bold text-dark mb-1 fs-6 lh-sm"
+                                        x-text="currentLang === 'bn' ? p.title_bn : p.title"></h4>
+                                    <div class="text-muted" style="font-size: 0.75rem;">
+                                        <i class="bi-layers me-1"></i><span x-text="p.platform.join(' · ')"></span>
+                                    </div>
+                                </div>
                             </div>
-                            <h4 class="fw-bold text-dark mb-0" x-text="currentLang === 'bn' ? p.title_bn : p.title">
-                            </h4>
+                            <span class="badge rounded-pill badge-soft fw-semibold flex-shrink-0"
+                                style="font-size: 0.72rem;" x-text="p.version"></span>
                         </div>
-                        <p class="text-muted small flex-grow-1 lh-base"
+                        <p class="text-muted flex-grow-1 mb-3" style="font-size: 0.87rem; line-height: 1.6;"
                             x-text="currentLang === 'bn' ? p.desc_bn : p.desc"></p>
-                        <div class="mb-4">
-                            <small class="text-muted d-flex align-items-center gap-1">
-                                <i class="bi-cpu text-primary"></i> <span class="fw-bold text-dark"
-                                    x-text="t.platform + ':'"></span> <span x-text="p.platform.join(', ')"></span>
-                            </small>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <template x-for="tag in p.tags" :key="tag">
+                                <span class="badge rounded-pill tag-pill" x-text="tag"></span>
+                            </template>
                         </div>
-                        <div class="d-flex flex-wrap gap-2 mt-auto">
+                        <div class="d-flex flex-wrap gap-2 mt-auto pt-3 card-divider">
                             <template x-if="p.download">
-                                <a :href="p.download" target="_blank"
-                                    class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
+                                <a :href="p.download" target="_blank" class="btn btn-primary btn-sm rounded-pill px-3">
                                     <i class="bi-download me-1"></i> <span x-text="t.download"></span>
                                 </a>
                             </template>
                             <template x-if="p.demo">
-                                <a :href="p.demo" target="_blank"
-                                    class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
+                                <a :href="p.demo" target="_blank" class="btn btn-primary btn-sm rounded-pill px-3">
                                     <i class="bi-box-arrow-up-right me-1"></i> <span x-text="t.demo"></span>
                                 </a>
                             </template>
@@ -284,7 +312,16 @@
             </template>
         </div>
 
-        <footer class="mt-5 pt-5 border-top">
+        <div x-show="filteredProjects.length === 0" x-transition.opacity.duration.250ms
+            class="text-center py-5 my-4 hero-banner rounded-4 p-4" style="display: none;">
+            <i class="bi-search fs-2 text-muted mb-2 d-block"></i>
+            <h5 class="fw-bold text-dark mb-1" x-text="t.noResults"></h5>
+            <p class="small text-muted mb-3" x-text="t.noResultsHint"></p>
+            <button class="btn btn-primary btn-sm rounded-pill px-4" @click="resetFilters()"
+                x-text="t.resetFilters"></button>
+        </div>
+
+        <footer class="mt-5 pt-5 footer-surface">
             <div class="row g-4">
                 <div class="col-md-6">
                     <h5 class="fw-bold mb-4" x-text="t.contactInfo"></h5>
@@ -319,8 +356,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="alert alert-danger mt-5 text-center py-2 px-4 rounded-3 border-0 small"
-                style="background: rgba(220, 53, 69, 0.05); color: #dc3545;">
+            <div class="mt-4 py-2 px-3 rounded-3 disclaimer-box text-center small">
                 <p class="mb-0" x-text="t.disclaimer"></p>
             </div>
         </footer>
@@ -332,217 +368,11 @@
         <i class="bi-arrow-up fs-5"></i>
     </button>
 
-    <script>
-        /* ==================================================
-           PROJECTS DATA MANAGEMENT
-           ================================================== */
-        const projectsData = [
-            {
-                id: "office-canteen",
-                title: "🏢 Office Canteen",
-                title_bn: "🏢 অফিস ক্যান্টিন",
-                desc: "A comprehensive role-based web application tailored to manage daily employee meals, track subsidies, vendor orders, and facilitate seamless canteen operations.",
-                desc_bn: "কর্মীদের দৈনন্দিন মিল, সাবসিডি ট্র্যাকিং, ভেন্ডর অর্ডার এবং ক্যান্টিনের সার্বিক কার্যক্রম পরিচালনার জন্য একটি পূর্ণাঙ্গ রোল-বেসড ওয়েব অ্যাপ্লিকেশন।",
-                platform: ["Web"],
-                version: "v1.0.0",
-                repo: "",
-                download: "",
-                demo: "https://wa.me/8801516711976",
-                tags: ["Web", "Enterprise", "Laravel"]
-            },
-            {
-                id: "simifa-android",
-                title: "💳 SimiFa Personal Finance Manager",
-                title_bn: "💳 সিমিফা পার্সোনাল ফাইন্যান্স ম্যানেজার",
-                desc: "SimiFa is a modern, secure Android app that helps users easily track income, expenses, debts, and budgets with a clean and intuitive interface.",
-                desc_bn: "SimiFa একটি আধুনিক ও নিরাপদ অ্যান্ড্রয়েড অ্যাপ, যা ব্যবহারকারীদের সহজে আয়, ব্যয়, ঋণ এবং বাজেট ট্র্যাক করতে সাহায্য করে একটি পরিষ্কার ও সুন্দর ইন্টারফেসের মাধ্যমে।",
-                platform: ["Android"],
-                version: "v1.0.0",
-                repo: "",
-                download: "https://github.com/shimbil/simifa-android/releases/download/v1.0.0/simiFa.apk",
-                demo: "",
-                tags: ["Android", "Finance", "Free"]
-            },
-            {
-                id: "magic-form-filler-chrome-ext",
-                title: "📝 Magic Form Filler Chrome Extension",
-                title_bn: "📝 ম্যাজিক ফর্ম ফিলার ক্রোম এক্সটেনশন",
-                desc: "Save, manage, and auto-fill web forms instantly with smart presets and a modern UI.",
-                desc_bn: "স্মার্ট প্রিসেট ব্যবহার করে ওয়েব ফর্ম সেভ, ম্যানেজ ও মুহূর্তে অটো-ফিল করুন আধুনিক ইন্টারফেসে।",
-                platform: ["Chrome", "Addon"],
-                version: "v1.0.0",
-                repo: "https://github.com/shimbil/magic-form-filler-chrome-ext",
-                download: "https://github.com/shimbil/magic-form-filler-chrome-ext/releases/download/v1.0.0/magic-form-filler-chrome-ext.zip",
-                demo: "",
-                tags: ["Chrome", "Addon", "OpenSource"]
-            },
-            {
-                id: "magic-mail-thunderbird-addon",
-                title: "📨 Magic Mail Thunderbird Addon",
-                title_bn: "📨 ম্যাজিক মেইল থান্ডারবার্ড এডন",
-                desc: "Magic Mail is a Thunderbird add-on that provide features for email productivity.",
-                desc_bn: "মেইল থান্ডারবার্ড এডন হল একটি থান্ডারবার্ড এডন যা ইমেল প্রোডাক্টিভিটি বৃদ্ধি করে।",
-                platform: ["Thunderbird", "Addon"],
-                version: "v1.0.0",
-                repo: "https://github.com/shimbil/magic-mail-thunderbird-addon",
-                download: "https://addons.thunderbird.net/en-GB/thunderbird/addon/magic-mail/",
-                demo: "",
-                tags: ["Thunderbird", "Addon", "OpenSource"]
-            },
-            {
-                id: "win-tweak",
-                title: "🛠️ Win Tweak",
-                title_bn: "🛠️ উইন টুইক",
-                desc: "Essential Windows tweaks for performance and privacy.",
-                desc_bn: "পারফরম্যান্স এবং প্রাইভেসির জন্য প্রয়োজনীয় উইন্ডোজ টুইক।",
-                platform: ["Windows"],
-                version: "v1.0.0",
-                repo: "https://github.com/shimbil/win-tweak",
-                download: "https://github.com/shimbil/win-tweak/releases",
-                demo: "",
-                tags: ["System", "Optimizer", "OpenSource"]
-            },
-            {
-                id: "spl-erp-paid",
-                title: "📊 SPL ERP",
-                title_bn: "📊 SPL ইআরপি",
-                desc: "Web based multipurpose ERP Software (Contact for demo).",
-                desc_bn: "ওয়েব ভিত্তিক বহুমুখী ইআরপি সফটওয়্যার (ডেমোর জন্য যোগাযোগ করুন)।",
-                platform: ["Web"],
-                version: "v4+",
-                repo: "",
-                download: "",
-                demo: "https://erp.webspl.com",
-                tags: ["Business", "Enterprise", "PAID"]
-            },
-            {
-                id: "spl-erp-android",
-                title: "📊 SPL ERP MC",
-                title_bn: "📊 SPL ইআরপি এমসি (অ্যান্ড্রয়েড)",
-                desc: "Android client for SPL ERP management system.",
-                desc_bn: "SPL ইআরপি ম্যানেজমেন্ট সিস্টেমের অ্যান্ড্রয়েড ক্লায়েন্ট।",
-                platform: ["Android"],
-                version: "v1.0.0",
-                repo: "https://github.com/shimbil/spl-erp-mc",
-                download: "https://github.com/shimbil/spl-erp-mc/releases",
-                demo: "",
-                tags: ["Android", "Business", "OpenSource"]
-            },
-            {
-                id: "spl-erp-win",
-                title: "📊 SPL ERP DC",
-                title_bn: "📊 SPL ইআরপি ডিসি (উইন্ডোজ)",
-                desc: "Windows client application for SPL ERP.",
-                desc_bn: "SPL ইআরপির জন্য উইন্ডোজ ক্লায়েন্ট অ্যাপ্লিকেশন।",
-                platform: ["Windows"],
-                version: "v1.0.0",
-                repo: "https://github.com/shimbil/spl-erp-dc",
-                download: "https://github.com/shimbil/spl-erp-dc/releases",
-                demo: "",
-                tags: ["Windows", "Business", "OpenSource"]
-            },
-            {
-                id: "magic-clean",
-                title: "✨ Magic Clean",
-                title_bn: "✨ ম্যাজিক ক্লিন",
-                desc: "Optimize PC performance by cleaning junk and temporary files.",
-                desc_bn: "অপ্রয়োজনীয় এবং টেম্পোরারি ফাইল পরিষ্কার করে পিসি অপ্টিমাইজ করুন।",
-                platform: ["Windows"],
-                version: "v1.0.0",
-                repo: "https://github.com/shimbil/magic-clean",
-                download: "https://github.com/shimbil/magic-clean/releases",
-                demo: "",
-                tags: ["Utility", "System", "OpenSource"]
-            },
-            {
-                id: "pc-runtime",
-                title: "🖥️ PC Running Time",
-                title_bn: "🖥️ পিসি রানিং টাইম",
-                desc: "Track PC usage, idle time, and get break reminders.",
-                desc_bn: "পিসি ব্যবহার এবং আইডল টাইম ট্র্যাক করুন এবং ব্রেক নেওয়ার রিমাইন্ডার পান।",
-                platform: ["Windows"],
-                version: "v1.0.0",
-                repo: "https://github.com/shimbil/pc-running-time",
-                download: "https://github.com/shimbil/pc-running-time/releases",
-                demo: "",
-                tags: ["Productivity", "Utility", "OpenSource"]
-            }
-        ];
-
-
-
-        /* ==================================================
-           PROJECTS APP
-           ================================================== */
-        function app(projects) {
-            return {
-                currentLang: localStorage.getItem("lang") || "en",
-                search: '',
-                activeFilter: 'All',
-                showScroll: false,
-                translations: {
-                    en: {
-                        title: "Al Shimbil Khan",
-                        subtitle: "List of tools built by me – crafted for a smarter workflow.",
-                        searchPlaceholder: "Search projects...",
-                        contactInfo: "Contact Info",
-                        socialLinks: "Social Media",
-                        myName: "Al Shimbil Khan",
-                        myCountry: "Bangladesh",
-                        disclaimer: "Disclaimer: Use these tools at your own risk. The developer is not responsible for any issues.",
-                        platform: "Platform",
-                        download: "Download",
-                        demo: "See Demo",
-                        github: "GitHub Repo",
-                        filterAll: "All"
-                    },
-                    bn: {
-                        title: "আল সিমবিল খান",
-                        subtitle: "আমার তৈরি টুলস যা আপনার কাজকে করবে আরও সহজ এবং স্মার্ট।",
-                        searchPlaceholder: "প্রজেক্ট খুঁজুন...",
-                        contactInfo: "যোগাযোগ",
-                        socialLinks: "সোশ্যাল মিডিয়া",
-                        myName: "আল সিমবিল খান",
-                        myCountry: "বাংলাদেশ",
-                        disclaimer: "সতর্কতা: নিজের ঝুঁকিতে ব্যবহার করুন। যেকোনো সমস্যার জন্য ডেভেলপার দায়ী থাকবে না।",
-                        platform: "প্ল্যাটফর্ম",
-                        download: "ডাউনলোড",
-                        demo: "ডেমো দেখুন",
-                        github: "গিটহাব রিপো",
-                        filterAll: "সবগুলো"
-                    }
-                },
-                projects: projects,
-                get t() {
-                    return this.translations[this.currentLang];
-                },
-                get filteredProjects() {
-                    return this.projects.filter(p => {
-                        const searchContent = (this.currentLang === 'bn' ?
-                            (p.title_bn + p.desc_bn) : (p.title + p.desc)).toLowerCase();
-                        const matchesSearch = searchContent.includes(this.search.toLowerCase());
-                        const matchesPlatform = this.activeFilter === 'All' || p.platform.includes(this.activeFilter);
-                        return matchesSearch && matchesPlatform;
-                    });
-                },
-                toggleLang() {
-                    this.currentLang = this.currentLang === 'en' ? 'bn' : 'en';
-                    localStorage.setItem("lang", this.currentLang);
-                    document.documentElement.lang = this.currentLang;
-                },
-                scrollToTop() {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                },
-                init() {
-                    document.documentElement.lang = this.currentLang;
-                    window.addEventListener('scroll', () => {
-                        this.showScroll = window.scrollY > 500;
-                    });
-                }
-            }
-        }
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/three/three.min.js"></script>
+    <script src="assets/js/bg-three.js"></script>
 </body>
 
 </html>
