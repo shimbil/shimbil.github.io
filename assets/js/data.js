@@ -3,6 +3,19 @@
    ================================================== */
 const projectsData = [
     {
+        id: "magic-todo-chrome-ext",
+        title: "Magic Todo Chrome Extension",
+        title_bn: "ম্যাজিক টুডু ক্রোম এক্সটেনশন",
+        desc: "Lightweight Chrome extension for managing daily tasks right from your toolbar with notes, priorities, categories, due dates, reminder notifications, and local storage.",
+        desc_bn: "টুলবার থেকেই নোট, প্রায়োরিটি, ক্যাটাগরি, ডিউ ডেট, রিমাইন্ডার নোটিফিকেশন এবং লোকাল স্টোরেজসহ দৈনন্দিন কাজ পরিচালনার হালকা ক্রোম এক্সটেনশন।",
+        platform: ["Chrome", "Addon"],
+        version: "v1.0.0",
+        repo: "https://github.com/shimbil/magic-todo-chrome-ext",
+        download: "https://github.com/shimbil/magic-todo-chrome-ext/releases/download/v1.0.0/magic-todo-chrome-ext.zip",
+        demo: "",
+        tags: ["Chrome", "Addon", "Productivity", "OpenSource"]
+    },
+    {
         id: "magic-ai-writer-tb-addon",
         title: "Magic Ai Writer Thunderbird Addon",
         title_bn: "ম্যাজিক এআই রাইটার থান্ডারবার্ড এডন",
