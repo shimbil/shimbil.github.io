@@ -28,7 +28,7 @@
 
 <body x-data="app(projectsData)" @keydown.window.prevent.slash="$refs.searchInput.focus()">
     <canvas id="bgCanvas" aria-hidden="true"></canvas>
-    <div class="sticky-top header-wrap" :class="isScrolled ? 'is-scrolled' : ''" style="top: 0; z-index: 1020;">
+    <div class="sticky-md-top header-wrap" :class="isScrolled ? 'is-scrolled' : ''">
         <header class="header-glass"
             :class="isScrolled ? 'rounded-0 border-start-0 border-end-0 border-top-0' : 'rounded-4'">
             <div class="container py-1 py-md-2 px-3" style="max-width: 1140px;">

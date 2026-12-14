@@ -282,6 +282,10 @@ function app(projects) {
             const top = el.getBoundingClientRect().top + window.scrollY - 90;
             window.scrollTo({ top, behavior: 'smooth' });
         },
+        updateScrollState() {
+            this.isScrolled = window.innerWidth >= 768 && window.scrollY > 8;
+            this.showScroll = window.scrollY > 500;
+        },
         init() {
             document.documentElement.lang = this.currentLang;
             document.documentElement.setAttribute("data-theme", this.isDark ? "dark" : "light");
@@ -294,10 +298,9 @@ function app(projects) {
                     this.isUpdating = false;
                 }, 120);
             });
-            window.addEventListener('scroll', () => {
-                this.isScrolled = window.scrollY > 20;
-                this.showScroll = window.scrollY > 500;
-            });
+            this.updateScrollState();
+            window.addEventListener('scroll', () => this.updateScrollState(), { passive: true });
+            window.addEventListener('resize', () => this.updateScrollState(), { passive: true });
         }
     }
 }
