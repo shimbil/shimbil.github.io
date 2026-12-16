@@ -176,6 +176,16 @@ function app(projects) {
                     color: '#db2777',
                     svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.7 6.3 1.4-1.4a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8l-1.4 1.4"/><path d="m4 20 8.5-8.5"/><path d="m9.5 11.5 3 3"/><path d="M3 16c0 2.5 2 5 5 5 1.5 0 2.8-.6 3.7-1.5"/></svg>'
                 },
+                'spl-classic-pos': {
+                    bg: 'rgba(14, 116, 144, 0.12)',
+                    color: '#0e7490',
+                    svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/><path d="M7 8h4"/><path d="M7 12h2"/><path d="M14 8h3v4h-3z"/></svg>'
+                },
+                'spl-classic-billing': {
+                    bg: 'rgba(16, 185, 129, 0.12)',
+                    color: '#059669',
+                    svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>'
+                },
                 'pc-runtime': {
                     bg: 'rgba(124, 58, 237, 0.12)',
                     color: '#7c3aed',
@@ -204,7 +214,7 @@ function app(projects) {
                 const matchesSearch = searchContent.includes(this.search.toLowerCase());
                 const matchesPlatform = this.activeFilter === 'All' || p.platform.includes(this.activeFilter);
                 return matchesSearch && matchesPlatform;
-            });
+            }).reverse();
         },
         toggleLang() {
             this.currentLang = this.currentLang === 'en' ? 'bn' : 'en';
