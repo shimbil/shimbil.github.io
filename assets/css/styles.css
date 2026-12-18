@@ -541,6 +541,11 @@ body {
     transform: translateY(-1px);
 }
 
+#platformFilters .btn {
+    --bs-btn-font-size: 0.9rem;
+    font-size: 0.9rem;
+}
+
 .search-shell {
     background: var(--bg-card) !important;
     border: 1px solid var(--border-color) !important;
@@ -609,6 +614,36 @@ body {
     padding: 0.25rem 0.55rem;
 }
 
+.marketplace-badge {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+}
+
+[data-theme="dark"] .marketplace-badge {
+    background-color: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.3);
+}
+
+.opensource-badge {
+    background-color: rgba(14, 165, 233, 0.12);
+    color: #0369a1;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+}
+
+[data-theme="dark"] .opensource-badge {
+    background-color: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
 .card-divider {
     border-top: 1px solid var(--border-color);
 }
@@ -652,16 +687,23 @@ body {
         width: 30px !important;
         height: 30px !important;
     }
+}
 
+.platform-scroll {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 2px 0 4px;
+    scrollbar-width: none;
+}
+
+.platform-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+@media (min-width: 992px) {
     .platform-scroll {
-        overflow-x: auto;
-        white-space: nowrap;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-    }
-
-    .platform-scroll::-webkit-scrollbar {
-        display: none;
+        overflow: visible;
+        padding: 0;
     }
 }
 

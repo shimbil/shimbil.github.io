@@ -13,6 +13,7 @@ const projectsData = [
         repo: "https://github.com/shimbil/pc-running-time",
         download: "https://github.com/shimbil/pc-running-time/releases",
         demo: "",
+        marketplace: "",
         tags: ["Productivity", "Utility", "OpenSource"]
     },
     {
@@ -26,6 +27,7 @@ const projectsData = [
         repo: "https://github.com/shimbil/magic-clean",
         download: "https://github.com/shimbil/magic-clean/releases",
         demo: "",
+        marketplace: "",
         tags: ["Utility", "System", "OpenSource"]
     },
     {
@@ -39,6 +41,7 @@ const projectsData = [
         repo: "https://github.com/shimbil/spl-erp-dc",
         download: "https://github.com/shimbil/spl-erp-dc/releases",
         demo: "",
+        marketplace: "",
         tags: ["Windows", "Business", "OpenSource"]
     },
     {
@@ -52,6 +55,7 @@ const projectsData = [
         repo: "https://github.com/shimbil/spl-erp-mc",
         download: "https://github.com/shimbil/spl-erp-mc/releases",
         demo: "",
+        marketplace: "",
         tags: ["Android", "Business", "OpenSource"]
     },
     {
@@ -65,6 +69,7 @@ const projectsData = [
         repo: "",
         download: "",
         demo: "https://erp.webspl.com",
+        marketplace: "",
         tags: ["Business", "Enterprise", "PAID"]
     },
     {
@@ -78,6 +83,7 @@ const projectsData = [
         repo: "https://github.com/shimbil/win-tweak",
         download: "https://github.com/shimbil/win-tweak/releases",
         demo: "",
+        marketplace: "",
         tags: ["System", "Optimizer", "OpenSource"]
     },
     {
@@ -91,6 +97,7 @@ const projectsData = [
         repo: "https://github.com/shimbil/magic-mail-thunderbird-addon",
         download: "https://addons.thunderbird.net/en-GB/thunderbird/addon/magic-mail/",
         demo: "",
+        marketplace: "Thunderbird Add-ons",
         tags: ["Thunderbird", "Addon", "OpenSource"]
     },
     {
@@ -104,6 +111,7 @@ const projectsData = [
         repo: "https://github.com/shimbil/magic-form-filler-chrome-ext",
         download: "https://github.com/shimbil/magic-form-filler-chrome-ext/releases/download/v1.0.0/magic-form-filler-chrome-ext.zip",
         demo: "",
+        marketplace: "",
         tags: ["Chrome", "Addon", "OpenSource"]
     },
     {
@@ -117,6 +125,7 @@ const projectsData = [
         repo: "",
         download: "https://github.com/shimbil/simifa-android/releases/download/v1.0.0/simiFa.apk",
         demo: "",
+        marketplace: "",
         tags: ["Android", "Finance", "Free"]
     },
     {
@@ -130,6 +139,7 @@ const projectsData = [
         repo: "",
         download: "",
         demo: "https://wa.me/8801516711976",
+        marketplace: "",
         tags: ["Web", "Enterprise", "Laravel"]
     },
     {
@@ -143,6 +153,7 @@ const projectsData = [
         repo: "https://github.com/shimbil/magic-ai-writer-tb-addon",
         download: "https://addons.thunderbird.net/en-GB/thunderbird/addon/magic-ai-writer/",
         demo: "",
+        marketplace: "Thunderbird Add-ons",
         tags: ["Thunderbird", "Addon", "AI", "OpenSource"]
     },
     {
@@ -156,6 +167,7 @@ const projectsData = [
         repo: "https://github.com/shimbil/magic-todo-chrome-ext",
         download: "https://github.com/shimbil/magic-todo-chrome-ext/releases/download/v1.0.0/magic-todo-chrome-ext.zip",
         demo: "",
+        marketplace: "",
         tags: ["Chrome", "Addon", "Productivity", "OpenSource"]
     },
     {
@@ -169,6 +181,7 @@ const projectsData = [
         repo: "",
         download: "",
         demo: "https://wa.me/8801516711976?text=Hello%2C%20I%20would%20like%20to%20request%20a%20demo%20for%20SPL%20Classic%20POS.",
+        marketplace: "",
         tags: ["Windows", "POS", "PAID"]
     },
     {
@@ -182,6 +195,7 @@ const projectsData = [
         repo: "",
         download: "",
         demo: "https://wa.me/8801516711976?text=Hello%2C%20I%20would%20like%20to%20request%20a%20demo%20for%20SPL%20Classic%20Billing.",
+        marketplace: "",
         tags: ["Windows", "Billing", "PAID"]
     }
 ];
