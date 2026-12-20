@@ -7,6 +7,9 @@ function app(projects) {
         isDark: localStorage.getItem("theme") === "dark" || (!localStorage.getItem("theme") && window.matchMedia('(prefers-color-scheme: dark)').matches),
         search: '',
         activeFilter: 'All',
+        activeTags: [],
+        tagMatchMode: 'any',
+        showTagFilter: false,
         showScroll: false,
         isScrolled: false,
         animKey: 0,
@@ -36,6 +39,7 @@ function app(projects) {
                 statProducts: "Products",
                 statPlatforms: "Platforms",
                 statOpenSource: "Open Source",
+                statMarketplace: "Marketplace Approved",
                 browseProducts: "Browse Products",
                 scrollExplore: "Scroll to explore",
                 erpSubline: "Web · Enterprise ERP",
@@ -66,7 +70,12 @@ function app(projects) {
                 github: "GitHub Repo",
                 filterAll: "All",
                 filterOpenSource: "Open Source",
-                filterMarketplace: "Marketplace"
+                filterMarketplace: "Marketplace",
+                filterByTag: "Filter by tag",
+                filterByTagTitle: "Filter by Tag",
+                clearTag: "Clear",
+                matchAny: "Any",
+                matchAll: "All"
             },
             bn: {
                 title: "আল সিমবিল খান",
@@ -89,6 +98,7 @@ function app(projects) {
                 statProducts: "প্রোডাক্ট",
                 statPlatforms: "প্ল্যাটফর্ম",
                 statOpenSource: "ওপেন সোর্স",
+                statMarketplace: "মার্কেটপ্লেস অনুমোদিত",
                 browseProducts: "প্রোডাক্ট দেখুন",
                 scrollExplore: "নিচে স্ক্রল করুন",
                 erpSubline: "ওয়েব · এন্টারপ্রাইজ ইআরপি",
@@ -119,7 +129,12 @@ function app(projects) {
                 github: "গিটহাব রিপো",
                 filterAll: "সবগুলো",
                 filterOpenSource: "ওপেন সোর্স",
-                filterMarketplace: "মার্কেটপ্লেস"
+                filterMarketplace: "মার্কেটপ্লেস",
+                filterByTag: "ট্যাগ দিয়ে ফিল্টার করুন",
+                filterByTagTitle: "ট্যাগ অনুযায়ী ফিল্টার",
+                clearTag: "মুছুন",
+                matchAny: "যেকোনোটি",
+                matchAll: "সবগুলো"
             }
         },
         projects: projects,
@@ -135,6 +150,9 @@ function app(projects) {
         get openSourceCount() {
             return this.getPlatformCount('OpenSource');
         },
+        get marketplaceCount() {
+            return this.getPlatformCount('Marketplace');
+        },
         matchesFilter(project, filter) {
             if (filter === 'All') return true;
             if (filter === 'Marketplace') return Boolean(project.marketplace);
@@ -147,12 +165,35 @@ function app(projects) {
             if (filter === 'Marketplace') return this.t.filterMarketplace;
             return filter;
         },
+        get tagOptions() {
+            const counts = new Map();
+            const scoped = this.projects.filter(p => this.matchesFilter(p, this.activeFilter));
+            this.projects.forEach(p => {
+                (p.tags || []).forEach(tag => {
+                    if (!counts.has(tag)) counts.set(tag, 0);
+                });
+            });
+            scoped.forEach(p => {
+                (p.tags || []).forEach(tag => {
+                    counts.set(tag, (counts.get(tag) || 0) + 1);
+                });
+            });
+            return Array.from(counts.entries())
+                .map(([tag, count]) => ({ tag, count }))
+                .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+        },
         get filteredProjects() {
             const query = this.search.toLowerCase();
             return this.projects.filter(p => {
                 const searchContent = ((this.currentLang === 'bn' ?
                     (p.title_bn + p.desc_bn) : (p.title + p.desc)) + ' ' + (p.marketplace || '')).toLowerCase();
-                return searchContent.includes(query) && this.matchesFilter(p, this.activeFilter);
+                const projectTags = Array.isArray(p.tags) ? p.tags : [];
+                const matchesTags = this.activeTags.length === 0 || (
+                    this.tagMatchMode === 'all'
+                        ? this.activeTags.every(tag => projectTags.includes(tag))
+                        : this.activeTags.some(tag => projectTags.includes(tag))
+                );
+                return searchContent.includes(query) && this.matchesFilter(p, this.activeFilter) && matchesTags;
             }).reverse();
         },
         toggleLang() {
@@ -216,12 +257,47 @@ function app(projects) {
                 this.isUpdating = false;
             }, 110);
         },
+        toggleTag(tag) {
+            const nextTags = this.activeTags.includes(tag)
+                ? this.activeTags.filter(t => t !== tag)
+                : [...this.activeTags, tag];
+            this.isUpdating = true;
+            clearTimeout(this._animTimer);
+            this._animTimer = setTimeout(() => {
+                this.activeTags = nextTags;
+                this.animKey++;
+                this.isUpdating = false;
+            }, 110);
+        },
+        clearTags() {
+            if (!this.activeTags.length) return;
+            this.isUpdating = true;
+            clearTimeout(this._animTimer);
+            this._animTimer = setTimeout(() => {
+                this.activeTags = [];
+                this.animKey++;
+                this.isUpdating = false;
+            }, 110);
+        },
+        setTagMatchMode(mode) {
+            if (this.tagMatchMode === mode) return;
+            this.tagMatchMode = mode;
+            if (!this.activeTags.length) return;
+            this.isUpdating = true;
+            clearTimeout(this._animTimer);
+            this._animTimer = setTimeout(() => {
+                this.animKey++;
+                this.isUpdating = false;
+            }, 110);
+        },
         resetFilters() {
             this.isUpdating = true;
             clearTimeout(this._animTimer);
             this._animTimer = setTimeout(() => {
                 this.search = '';
                 this.activeFilter = 'All';
+                this.activeTags = [];
+                this.showTagFilter = false;
                 this.animKey++;
                 this.isUpdating = false;
             }, 110);

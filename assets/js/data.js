@@ -165,9 +165,9 @@ const projectsData = [
         platform: ["Chrome", "Addon"],
         version: "v1.0.0",
         repo: "https://github.com/shimbil/magic-todo-chrome-ext",
-        download: "https://github.com/shimbil/magic-todo-chrome-ext/releases/download/v1.0.0/magic-todo-chrome-ext.zip",
+        download: "https://chromewebstore.google.com/detail/magic-todo/hgpiehbadldlngdniadkfgehcmahopfd",
         demo: "",
-        marketplace: "",
+        marketplace: "Chrome Web Store",
         tags: ["Chrome", "Addon", "Productivity", "OpenSource"]
     },
     {
@@ -197,5 +197,33 @@ const projectsData = [
         demo: "https://wa.me/8801516711976?text=Hello%2C%20I%20would%20like%20to%20request%20a%20demo%20for%20SPL%20Classic%20Billing.",
         marketplace: "",
         tags: ["Windows", "Billing", "PAID"]
+    },
+    {
+        id: "magic-todo-thunderbird-ext",
+        title: "Magic Todo Thunderbird Addon",
+        title_bn: "ম্যাজিক টুডু থান্ডারবার্ড এডন",
+        desc: "Lightweight Thunderbird MailExtension for managing personal tasks from the Unified Toolbar across all spaces with checklists, priorities, due dates, reminder notifications, JSON backup, and local storage.",
+        desc_bn: "Thunderbird-এর সব স্পেসের Unified Toolbar থেকে চেকলিস্ট, প্রায়োরিটি, ডিউ ডেট, রিমাইন্ডার নোটিফিকেশন, JSON ব্যাকআপ এবং লোকাল স্টোরেজসহ কাজ পরিচালনার হালকা এডন।",
+        platform: ["Thunderbird", "Addon"],
+        version: "v1.0.0",
+        repo: "https://github.com/shimbil/magic-todo-thunderbird-ext-main",
+        download: "https://addons.thunderbird.net/addon/magic-todo/",
+        demo: "",
+        marketplace: "Thunderbird Add-ons",
+        tags: ["Thunderbird", "Addon", "Productivity", "OpenSource"]
+    },
+    {
+        id: "magic-todo-mozilla-ext",
+        title: "Magic Todo Firefox Extension",
+        title_bn: "ম্যাজিক টুডু ফায়ারফক্স এক্সটেনশন",
+        desc: "Lightweight Firefox extension for managing daily tasks right from your toolbar with checklists, priorities, categories, due dates, reminder notifications, JSON backup, and zero data collection.",
+        desc_bn: "টুলবার থেকেই চেকলিস্ট, প্রায়োরিটি, ক্যাটাগরি, ডিউ ডেট, রিমাইন্ডার নোটিফিকেশন, JSON ব্যাকআপ এবং সম্পূর্ণ প্রাইভেসিসহ দৈনন্দিন কাজ পরিচালনার হালকা ফায়ারফক্স এক্সটেনশন।",
+        platform: ["Firefox", "Addon"],
+        version: "v1.0.0",
+        repo: "https://github.com/shimbil/magic-todo-mozilla-ext-main",
+        download: "https://addons.mozilla.org/addon/magic-todo/",
+        demo: "",
+        marketplace: "Firefox Add-ons",
+        tags: ["Firefox", "Addon", "Productivity", "OpenSource"]
     }
 ];

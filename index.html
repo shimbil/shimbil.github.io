@@ -114,6 +114,10 @@
                             <div class="hero-stat-num" x-text="openSourceCount"></div>
                             <div class="hero-stat-label" x-text="t.statOpenSource"></div>
                         </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num" x-text="marketplaceCount"></div>
+                            <div class="hero-stat-label" x-text="t.statMarketplace"></div>
+                        </div>
                     </div>
 
                     <div class="d-flex flex-wrap gap-2">
@@ -244,15 +248,16 @@
                     </button>
                 </template>
             </div>
-            <div class="w-100">
-                <div class="input-group shadow-sm rounded-pill overflow-hidden search-shell px-2">
+            <div class="w-100 position-relative" @click.outside="showTagFilter = false"
+                @keydown.escape.window="showTagFilter = false">
+                <div class="input-group shadow-sm rounded-pill search-shell px-2">
                     <span class="input-group-text bg-transparent border-0 ps-2 pe-1">
                         <i class="bi-search text-muted small"></i>
                     </span>
                     <input type="text" x-ref="searchInput" x-model="search" class="form-control border-0 ps-2 py-2"
                         :placeholder="t.searchPlaceholder" style="font-size: 0.9rem;">
                     <span
-                        class="input-group-text bg-transparent border-0 pe-2 d-none d-sm-flex align-items-center gap-1">
+                        class="input-group-text bg-transparent border-0 pe-1 d-none d-sm-flex align-items-center gap-1">
                         <template x-if="search">
                             <button type="button" class="btn btn-sm p-0 text-muted border-0" @click="search = ''"
                                 aria-label="Clear search">
@@ -263,6 +268,69 @@
                             <kbd class="kbd-hint">/</kbd>
                         </template>
                     </span>
+                    <span class="input-group-text bg-transparent border-0 ps-1 pe-1 d-flex align-items-center gap-1">
+                        <template x-for="tag in activeTags.slice(0, 2)" :key="tag">
+                            <button type="button" class="tag-active-chip d-none d-sm-inline-flex"
+                                @click="toggleTag(tag)" :title="t.clearTag">
+                                <span x-text="tag"></span>
+                                <i class="bi-x"></i>
+                            </button>
+                        </template>
+                        <template x-if="activeTags.length > 2">
+                            <button type="button" class="tag-active-chip d-none d-sm-inline-flex"
+                                @click="showTagFilter = true" :title="activeTags.join(', ')">
+                                <span x-text="`+${activeTags.length - 2}`"></span>
+                            </button>
+                        </template>
+                        <button type="button" class="tag-filter-btn position-relative"
+                            :class="{ 'is-active': showTagFilter || activeTags.length > 0 }"
+                            @click="showTagFilter = !showTagFilter" :aria-expanded="showTagFilter"
+                            :title="t.filterByTag" :aria-label="t.filterByTag">
+                            <i :class="activeTags.length > 0 ? 'bi-funnel-fill' : 'bi-funnel'"></i>
+                            <template x-if="activeTags.length > 0">
+                                <span class="tag-filter-badge" x-text="activeTags.length"></span>
+                            </template>
+                        </button>
+                    </span>
+                </div>
+
+                <div x-show="showTagFilter" x-transition.opacity.duration.150ms
+                    class="tag-popover shadow-lg rounded-4 p-3" style="display: none;">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2 pb-2 tag-popover-head">
+                        <span class="fw-semibold small text-dark d-inline-flex align-items-center gap-1">
+                            <i class="bi-tags text-primary"></i>
+                            <span x-text="t.filterByTagTitle"></span>
+                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="tag-match-switch" role="group" aria-label="Tag match mode">
+                                <button type="button" class="tag-match-btn"
+                                    :class="{ 'is-active': tagMatchMode === 'any' }"
+                                    @click="setTagMatchMode('any')" x-text="t.matchAny"></button>
+                                <button type="button" class="tag-match-btn"
+                                    :class="{ 'is-active': tagMatchMode === 'all' }"
+                                    @click="setTagMatchMode('all')" x-text="t.matchAll"></button>
+                            </div>
+                            <template x-if="activeTags.length > 0">
+                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none small"
+                                    @click="clearTags()">
+                                    <span x-text="t.clearTag"></span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <template x-for="item in tagOptions" :key="item.tag">
+                            <button type="button" class="tag-option-btn rounded-pill"
+                                :class="{ 'is-selected': activeTags.includes(item.tag) }"
+                                @click="toggleTag(item.tag)">
+                                <template x-if="activeTags.includes(item.tag)">
+                                    <i class="bi-check2"></i>
+                                </template>
+                                <span x-text="item.tag"></span>
+                                <span class="tag-option-count" x-text="item.count"></span>
+                            </button>
+                        </template>
+                    </div>
                 </div>
             </div>
         </div>
