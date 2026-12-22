@@ -48,6 +48,11 @@ const appIcons = {
         color: '#0284c7',
         svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>'
     },
+    'magic-assistant-libreoffice': {
+        bg: 'rgba(139, 92, 246, 0.12)',
+        color: '#7c3aed',
+        svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m12 11-.95 2.45L8.6 14.4l2.45.95L12 17.8l.95-2.45 2.45-.95-2.45-.95L12 11Z"/></svg>'
+    },
     'win-tweak': {
         bg: 'rgba(100, 116, 139, 0.14)',
         color: '#64748b',

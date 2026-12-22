@@ -225,5 +225,19 @@ const projectsData = [
         demo: "",
         marketplace: "Firefox Add-ons",
         tags: ["Firefox", "Addon", "Productivity", "OpenSource"]
+    },
+    {
+        id: "magic-assistant-libreoffice",
+        title: "Magic Assistant for LibreOffice",
+        title_bn: "ম্যাজিক অ্যাসিস্ট্যান্ট (LibreOffice)",
+        desc: "AI-powered productivity and document sidebar assistant for LibreOffice Calc, Writer, Impress, and Draw. Supports Gemini, OpenAI-compatible APIs, Claude, local LLMs (Ollama / LM Studio), MCP tools, slash commands, bilingual English/Bangla UI, and HTML report export.",
+        desc_bn: "LibreOffice Calc, Writer, Impress এবং Draw-এর জন্য AI-চালিত ডকুমেন্ট সাইডবার সহায়ক। Gemini, OpenAI-compatible API, Claude, লোকাল LLM (Ollama / LM Studio), MCP টুলস, স্ল্যাশ কমান্ড, ইংরেজি/বাংলা UI এবং HTML রিপোর্ট এক্সপোর্ট সমর্থন করে।",
+        platform: ["LibreOffice", "Addon"],
+        version: "v0.1.0",
+        repo: "https://github.com/shimbil/magic-assistant-libreoffice",
+        download: "https://extensions.libreoffice.org/en/extensions/show/99927",
+        demo: "",
+        marketplace: "LibreOffice Extensions",
+        tags: ["LibreOffice", "Addon", "AI", "Productivity", "OpenSource"]
     }
 ];
