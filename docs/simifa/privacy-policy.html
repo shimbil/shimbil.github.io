@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — SimiFa Personal Finance Manager</title>
+  <meta
+    name="description"
+    content="Privacy Policy for SimiFa Personal Finance Manager, detailing local data storage, optional Google Drive AppData backup, permissions, and Google API Limited Use compliance."
+  />
+  <meta name="theme-color" content="#6750A4" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235D4698'/%3E%3Cstop offset='100%25' stop-color='%237F46A8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='26' fill='url(%23g)'/%3E%3Cpath fill='%23D8C7FF' d='M36.3,38 L36.8,35.4 Q37.3,32.8 40.3,32.2 L65.5,29.3 Q68.5,28.9 69.2,31.9 L70.4,38 Z'/%3E%3Cpath fill='%23FFFFFF' fill-rule='evenodd' d='M35.5,40 L70.5,40 A6.5,6.5 0 0 1 77,46.5 L77,50.5 A3.5,3.5 0 0 1 80,53.5 L80,62.5 A3.5,3.5 0 0 1 77,65.5 L77,69.5 A6.5,6.5 0 0 1 70.5,76 L35.5,76 A6.5,6.5 0 0 1 29,69.5 L29,46.5 A6.5,6.5 0 0 1 35.5,40 Z M37,58.5 L37.5,58.5 A1.5,1.5 0 0 1 39,60 L39,64.5 A1.5,1.5 0 0 1 37.5,66 L37,66 A1.5,1.5 0 0 1 35.5,64.5 L35.5,60 A1.5,1.5 0 0 1 37,58.5 Z M42.25,54.5 L42.75,54.5 A1.5,1.5 0 0 1 44.25,56 L44.25,64.5 A1.5,1.5 0 0 1 42.75,66 L42.25,66 A1.5,1.5 0 0 1 40.75,64.5 L40.75,56 A1.5,1.5 0 0 1 42.25,54.5 Z M47.5,50 L48,50 A1.5,1.5 0 0 1 49.5,51.5 L49.5,64.5 A1.5,1.5 0 0 1 48,66 L47.5,66 A1.5,1.5 0 0 1 46,64.5 L46,51.5 A1.5,1.5 0 0 1 47.5,50 Z M63,54.5 A3.5,3.5 0 1 1 62.99,54.5 Z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --primary: #6750A4;
+      --primary-deep: #5D4698;
+      --primary-mid: #7253B8;
+      --primary-orchid: #7F46A8;
+      --primary-soft: rgba(103, 80, 164, 0.10);
+      --bg-top: #FCF9F6;
+      --bg-mid: #F8F2EB;
+      --bg-bot: #F2E8DC;
+      --surface: #FFFFFF;
+      --warm-card: #FAF6F0;
+      --border: #E3D9CC;
+      --border-subtle: #ECE3D8;
+      --text-dark: #221D1A;
+      --text-body: #574F47;
+      --text-muted: #7C7268;
+      --income: #2E7D32;
+      --income-bg: rgba(56, 142, 60, 0.11);
+      --shadow-xs: 0 2px 8px rgba(44, 38, 33, 0.04);
+      --shadow-sm: 0 8px 24px -6px rgba(44, 38, 33, 0.07), 0 2px 6px rgba(44, 38, 33, 0.04);
+      --shadow-md: 0 22px 48px -14px rgba(93, 70, 152, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      min-height: 100vh;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.42;
+    }
+
+    .orb-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(127, 70, 168, 0.20), transparent 70%);
+      top: -150px;
+      right: -120px;
+    }
+
+    .orb-2 {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(2, 136, 209, 0.12), transparent 70%);
+      bottom: -140px;
+      left: -140px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Floating Pill Navbar */
+    .nav-wrapper {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 0 20px;
+      margin-top: 14px;
+    }
+
+    .navbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(227, 217, 204, 0.85);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px -10px rgba(44, 38, 33, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      padding: 8px 10px 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.025em;
+      color: var(--text-dark);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary-deep), var(--primary-mid), var(--primary-orchid));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(103, 80, 164, 0.30);
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .nav-back {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-back:hover {
+      text-decoration: none;
+      color: var(--primary);
+      border-color: rgba(103, 80, 164, 0.35);
+    }
+
+    /* Hero Banner */
+    .policy-hero {
+      padding: 36px 0 28px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary-mid) 55%, var(--primary-orchid) 100%);
+      color: #FFFFFF;
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 68%);
+      right: -80px;
+      top: -100px;
+      pointer-events: none;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      max-width: 680px;
+      opacity: 0.93;
+      font-size: 1.02rem;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .meta-chip {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* 3-Pillar Summary */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .pillar {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--income-bg);
+      color: var(--income);
+      margin-bottom: 10px;
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .pillar span {
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    /* Docs Two-Column Layout (Sticky Sidebar + Editorial Article) */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 48px;
+    }
+
+    .sidebar-toc {
+      position: sticky;
+      top: 94px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-heading {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 10px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      gap: 3px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .toc-list a:hover {
+      text-decoration: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toc-list a.active {
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      font-weight: 700;
+    }
+
+    .policy-doc {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .policy-section {
+      padding: 26px 0;
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 96px;
+    }
+
+    .policy-section:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .policy-section h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .sec-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .policy-section p {
+      color: var(--text-body);
+      font-size: 0.97rem;
+      margin-bottom: 12px;
+    }
+
+    .policy-section ul {
+      padding-left: 20px;
+      color: var(--text-body);
+      display: grid;
+      gap: 9px;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .policy-section li strong {
+      color: var(--text-dark);
+    }
+
+    .callout {
+      background: var(--warm-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      color: var(--text-dark);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--warm-card);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--primary-deep);
+      word-break: break-word;
+    }
+
+    .perm-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .perm-item {
+      background: var(--warm-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 14px;
+      align-items: start;
+      font-size: 0.93rem;
+    }
+
+    .perm-item p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .contact-box {
+      background: var(--warm-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .contact-box span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-box strong,
+    .contact-box a {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(10px);
+      padding: 30px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-weight: 600;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 900px) {
+      .docs-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-toc {
+        position: static;
+      }
+
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card,
+      .policy-doc {
+        padding: 24px 20px;
+      }
+
+      .perm-item,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Floating Pill Navbar -->
+  <div class="nav-wrapper">
+    <header class="navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#D8C7FF" d="M36.3,38 L36.8,35.4 Q37.3,32.8 40.3,32.2 L65.5,29.3 Q68.5,28.9 69.2,31.9 L70.4,38 Z" />
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M35.5,40 L70.5,40 A6.5,6.5 0 0 1 77,46.5 L77,50.5 A3.5,3.5 0 0 1 80,53.5 L80,62.5 A3.5,3.5 0 0 1 77,65.5 L77,69.5 A6.5,6.5 0 0 1 70.5,76 L35.5,76 A6.5,6.5 0 0 1 29,69.5 L29,46.5 A6.5,6.5 0 0 1 35.5,40 Z M37,58.5 L37.5,58.5 A1.5,1.5 0 0 1 39,60 L39,64.5 A1.5,1.5 0 0 1 37.5,66 L37,66 A1.5,1.5 0 0 1 35.5,64.5 L35.5,60 A1.5,1.5 0 0 1 37,58.5 Z M42.25,54.5 L42.75,54.5 A1.5,1.5 0 0 1 44.25,56 L44.25,64.5 A1.5,1.5 0 0 1 42.75,66 L42.25,66 A1.5,1.5 0 0 1 40.75,64.5 L40.75,56 A1.5,1.5 0 0 1 42.25,54.5 Z M47.5,50 L48,50 A1.5,1.5 0 0 1 49.5,51.5 L49.5,64.5 A1.5,1.5 0 0 1 48,66 L47.5,66 A1.5,1.5 0 0 1 46,64.5 L46,51.5 A1.5,1.5 0 0 1 47.5,50 Z M63,54.5 A3.5,3.5 0 1 1 62.99,54.5 Z" />
+          </svg>
+        </span>
+        <span>SimiFa</span>
+      </a>
+      <a href="index.html" class="nav-back">← Back to Home</a>
+    </header>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="policy-hero">
+      <div class="hero-card">
+        <div class="hero-pill">Privacy &amp; Data Protection</div>
+        <h1>Privacy Policy</h1>
+        <p>
+          SimiFa is designed from the ground up as an offline-first personal finance manager. Your financial data remains solely on your device unless you choose to back it up to your own private Google Drive.
+        </p>
+        <div class="meta-chips">
+          <span class="meta-chip">Effective: November 16, 2026</span>
+          <span class="meta-chip">App ID: com.shimbil.simifa</span>
+          <span class="meta-chip">Developer: Al Shimbil Khan • WEB SPL</span>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-tag">Local Storage</span>
+          <strong>On-Device SQLite</strong>
+          <span>All transactions, budgets, and categories stay on your Android device.</span>
+        </div>
+        <div class="pillar">
+          <span class="pillar-tag">Restricted Scope</span>
+          <strong>Private Drive AppData</strong>
+          <span>Optional sync accesses only SimiFa's hidden folder — never your other files.</span>
+        </div>
+        <div class="pillar">
+          <span class="pillar-tag">Zero Tracking</span>
+          <strong>No Ads or Analytics</strong>
+          <span>No advertising SDKs, behavioral tracking, or third-party data sharing.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky TOC + Document -->
+    <section class="docs-layout">
+      <aside class="sidebar-toc" aria-label="Table of contents">
+        <div class="toc-heading">Contents</div>
+        <ul class="toc-list">
+          <li><a href="#overview" class="active">1. Overview</a></li>
+          <li><a href="#local-data">2. Local Data Storage</a></li>
+          <li><a href="#google-apis">3. Google Sign-In &amp; Drive</a></li>
+          <li><a href="#limited-use">4. Google Limited Use</a></li>
+          <li><a href="#permissions">5. Device Permissions</a></li>
+          <li><a href="#security">6. Security &amp; Deletion</a></li>
+          <li><a href="#children">7. Children's Privacy</a></li>
+          <li><a href="#changes">8. Policy Changes</a></li>
+          <li><a href="#contact">9. Contact Us</a></li>
+        </ul>
+      </aside>
+
+      <article class="policy-doc">
+        <section id="overview" class="policy-section">
+          <h2><span class="sec-num">1</span> Overview</h2>
+          <p>
+            This Privacy Policy explains how <strong>SimiFa</strong> (package ID <code>com.shimbil.simifa</code>), developed by <strong>Al Shimbil Khan</strong> (<strong>WEB SPL</strong>), handles information when you use the SimiFa Android application.
+          </p>
+          <p>
+            SimiFa does not run a central backend server or collect user analytics. We do not sell, rent, trade, or share your personal or financial information with third parties.
+          </p>
+        </section>
+
+        <section id="local-data" class="policy-section">
+          <h2><span class="sec-num">2</span> Information Stored Locally on Your Device</h2>
+          <p>
+            All data you create inside SimiFa is stored locally on your device using Android's Room (SQLite) database and SharedPreferences:
+          </p>
+          <ul>
+            <li><strong>Financial Records:</strong> Income, expenses, payables, receivables, notes, dates, custom categories, and monthly budgets.</li>
+            <li><strong>Preferences &amp; Security:</strong> Selected currency, app mode (Income or Budget), reminder schedule, optional 4-digit PIN, and biometric lock preference.</li>
+            <li><strong>Local Backup &amp; Import Files:</strong> When using <em>Export Database</em>, <em>Import Database</em>, or <em>Import from Monefy</em>, files are read or saved solely in the location you select through Android's system file picker.</li>
+          </ul>
+        </section>
+
+        <section id="google-apis" class="policy-section">
+          <h2><span class="sec-num">3</span> Google Sign-In &amp; Google Drive API Usage</h2>
+          <p>
+            Signing in with Google is entirely optional. SimiFa works offline without connecting an account. If you choose to connect Google Drive in the <strong>Data</strong> section for cloud backup and restore, SimiFa requests:
+          </p>
+          <ul>
+            <li><strong>Google Account Email (Sign-In):</strong> Used solely to display the signed-in account inside SimiFa and authorize direct backup requests from your device to your Google Drive.</li>
+            <li><strong>Google Drive AppData Scope:</strong> Requests strictly <code>https://www.googleapis.com/auth/drive.appdata</code>.</li>
+          </ul>
+          <div class="callout">
+            <strong>Strict Isolation:</strong> The <code>drive.appdata</code> scope limits SimiFa exclusively to its own hidden application folder (<code>appDataFolder</code>) to upload and download <code>simifa_backup.db</code>. SimiFa <strong>cannot</strong> view, list, read, modify, or delete any of your other Google Drive files or folders.
+          </div>
+          <p>
+            When <strong>Auto Sync</strong> is enabled, Android's <code>AlarmManager</code> and <code>WorkManager</code> schedule periodic and post-change uploads of your local database backup directly from your device to your Google Drive AppData folder over HTTPS. No third-party server sits between your device and Google Drive.
+          </p>
+        </section>
+
+        <section id="limited-use" class="policy-section">
+          <h2><span class="sec-num">4</span> Google API Services User Data Policy (Limited Use)</h2>
+          <p>
+            SimiFa's use and transfer to any other app of information received from Google APIs adheres strictly to the
+            <a href="https://developers.google.com/terms/api-data-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+            including the <strong>Limited Use</strong> requirements:
+          </p>
+          <ul>
+            <li>Google user data is used exclusively to provide user-initiated cloud backup and restore functionality inside SimiFa.</li>
+            <li>We never transfer, sell, or disclose Google user data to third parties, advertisers, or data brokers.</li>
+            <li>We never use Google user data for targeted advertising, profiling, or training AI/ML models.</li>
+            <li>Human beings cannot access or read your Google Drive backup files.</li>
+          </ul>
+        </section>
+
+        <section id="permissions" class="policy-section">
+          <h2><span class="sec-num">5</span> Android Device Permissions</h2>
+          <div class="perm-grid">
+            <div class="perm-item">
+              <div><code>INTERNET</code><br /><code>ACCESS_NETWORK_STATE</code></div>
+              <p>Used only when you connect Google Drive for optional manual or automatic database backups and restores.</p>
+            </div>
+            <div class="perm-item">
+              <div><code>POST_NOTIFICATIONS</code><br /><code>RECEIVE_BOOT_COMPLETED</code></div>
+              <p>Used only to display optional local daily reminder notifications and reschedule optional reminders and auto-sync after a device restart, app update, or time/timezone change.</p>
+            </div>
+            <div class="perm-item">
+              <div><code>SCHEDULE_EXACT_ALARM</code></div>
+              <p>Used only when granted to deliver optional daily reminders and auto-sync wakeups on time. If denied, SimiFa falls back gracefully to standard inexact alarms.</p>
+            </div>
+            <div class="perm-item">
+              <div><code>USE_BIOMETRIC</code></div>
+              <p>Used only for optional local fingerprint or face unlock via Android's BiometricPrompt. Biometric data never leaves your device hardware.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="security" class="policy-section">
+          <h2><span class="sec-num">6</span> Data Security, Retention &amp; Deletion</h2>
+          <ul>
+            <li><strong>Wipe Local Data:</strong> Permanently delete all local transactions, budgets, and categories anytime via <strong>Settings → Danger Zone → Reset Factory DB</strong> or by uninstalling the app.</li>
+            <li><strong>Disconnect Google Drive:</strong> Sign out anytime from the <strong>Data</strong> screen inside SimiFa.</li>
+            <li><strong>Revoke OAuth Access &amp; Delete Cloud Backup:</strong> Revoke SimiFa's access and clear its hidden AppData storage anytime from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Third-Party Connections</a> or Google Drive's "Manage Apps" settings.</li>
+          </ul>
+        </section>
+
+        <section id="children" class="policy-section">
+          <h2><span class="sec-num">7</span> Children's Privacy</h2>
+          <p>
+            SimiFa is not directed toward children under the age of 13, and we do not knowingly collect personal data from children.
+          </p>
+        </section>
+
+        <section id="changes" class="policy-section">
+          <h2><span class="sec-num">8</span> Changes to This Privacy Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any revisions will appear on this page with an updated effective date.
+          </p>
+        </section>
+
+        <section id="contact" class="policy-section">
+          <h2><span class="sec-num">9</span> Contact Us</h2>
+          <p>
+            If you have questions about this Privacy Policy or how SimiFa handles your data, please contact the developer:
+          </p>
+          <div class="contact-grid">
+            <div class="contact-box">
+              <span>Developer</span>
+              <strong>Al Shimbil Khan • WEB SPL</strong>
+            </div>
+            <div class="contact-box">
+              <span>Email</span>
+              <a href="mailto:shimbilmax@gmail.com">shimbilmax@gmail.com</a>
+            </div>
+            <div class="contact-box">
+              <span>Phone</span>
+              <a href="tel:+8801516711976">+88 01516711976</a>
+            </div>
+            <div class="contact-box">
+              <span>Website</span>
+              <a href="https://webspl.com" target="_blank" rel="noopener noreferrer">https://webspl.com</a>
+            </div>
+          </div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 SimiFa • Al Shimbil Khan • WEB SPL</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:shimbilmax@gmail.com">shimbilmax@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Active TOC link highlighting on scroll
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const sections = document.querySelectorAll('.policy-section');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -65% 0px' }
+    );
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
