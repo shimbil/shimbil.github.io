@@ -70,7 +70,10 @@ function app(projects) {
                 github: "GitHub Repo",
                 filterAll: "All",
                 filterOpenSource: "Open Source",
+                filterPaid: "Paid",
                 filterMarketplace: "Marketplace",
+                labelFree: "Free",
+                labelPaid: "Paid",
                 filterByTag: "Filter by tag",
                 filterByTagTitle: "Filter by Tag",
                 clearTag: "Clear",
@@ -129,7 +132,10 @@ function app(projects) {
                 github: "গিটহাব রিপো",
                 filterAll: "সবগুলো",
                 filterOpenSource: "ওপেন সোর্স",
+                filterPaid: "পেইড",
                 filterMarketplace: "মার্কেটপ্লেস",
+                labelFree: "ফ্রি",
+                labelPaid: "পেইড",
                 filterByTag: "ট্যাগ দিয়ে ফিল্টার করুন",
                 filterByTagTitle: "ট্যাগ অনুযায়ী ফিল্টার",
                 clearTag: "মুছুন",
@@ -157,11 +163,13 @@ function app(projects) {
             if (filter === 'All') return true;
             if (filter === 'Marketplace') return Boolean(project.marketplace);
             if (filter === 'OpenSource') return Boolean(project.repo);
+            if (filter === 'Paid') return Boolean(project.paid);
             return project.platform.includes(filter);
         },
         getFilterLabel(filter) {
             if (filter === 'All') return this.t.filterAll;
             if (filter === 'OpenSource') return this.t.filterOpenSource;
+            if (filter === 'Paid') return this.t.filterPaid;
             if (filter === 'Marketplace') return this.t.filterMarketplace;
             return filter;
         },
