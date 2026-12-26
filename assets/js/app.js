@@ -69,6 +69,8 @@ function app(projects) {
                 demo: "See Demo",
                 github: "GitHub Repo",
                 filterAll: "All",
+                filterPC: "PC",
+                filterSmartphone: "Smartphone",
                 filterOpenSource: "Open Source",
                 filterPaid: "Paid",
                 filterMarketplace: "Marketplace",
@@ -131,6 +133,8 @@ function app(projects) {
                 demo: "ডেমো দেখুন",
                 github: "গিটহাব রিপো",
                 filterAll: "সবগুলো",
+                filterPC: "পিসি",
+                filterSmartphone: "স্মার্টফোন",
                 filterOpenSource: "ওপেন সোর্স",
                 filterPaid: "পেইড",
                 filterMarketplace: "মার্কেটপ্লেস",
@@ -164,10 +168,20 @@ function app(projects) {
             if (filter === 'Marketplace') return Boolean(project.marketplace);
             if (filter === 'OpenSource') return Boolean(project.repo);
             if (filter === 'Paid') return Boolean(project.paid);
+            if (filter === 'PC') {
+                const pcPlatforms = new Set(['windows', 'macos', 'mac', 'linux', 'pc', 'desktop']);
+                return project.platform.some(p => pcPlatforms.has(String(p).toLowerCase()));
+            }
+            if (filter === 'Smartphone') {
+                const mobilePlatforms = new Set(['android', 'ios', 'smartphone', 'mobile']);
+                return project.platform.some(p => mobilePlatforms.has(String(p).toLowerCase()));
+            }
             return project.platform.includes(filter);
         },
         getFilterLabel(filter) {
             if (filter === 'All') return this.t.filterAll;
+            if (filter === 'PC') return this.t.filterPC;
+            if (filter === 'Smartphone') return this.t.filterSmartphone;
             if (filter === 'OpenSource') return this.t.filterOpenSource;
             if (filter === 'Paid') return this.t.filterPaid;
             if (filter === 'Marketplace') return this.t.filterMarketplace;

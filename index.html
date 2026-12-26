@@ -235,7 +235,7 @@
         <div class="d-flex flex-column pt-4 mb-4 gap-3">
             <div id="platformFilters"
                 class="d-flex gap-2 flex-nowrap platform-scroll">
-                <template x-for="p in ['All', 'Windows', 'Android', 'Web', 'Addon', 'OpenSource', 'Paid', 'Marketplace']" :key="p">
+                <template x-for="p in ['All', 'PC', 'Smartphone', 'Web', 'Addon', 'OpenSource', 'Paid', 'Marketplace']" :key="p">
                     <button class="btn rounded-pill px-3 py-1 btn-sm fw-medium d-inline-flex align-items-center justify-content-center gap-1 flex-shrink-0 flex-lg-grow-1"
                         :class="activeFilter === p ? 'btn-primary active' : 'btn-outline-primary'"
                         @click="setFilter(p)">
